@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retry Budget Simulator</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>Retry Budget Simulator</h1>
+  <p class="sub">Simulate a retry schedule against a receiver's rate limit and an outage window. Share the exact policy via the URL hash.</p>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="cfg-h">
+    <h2 id="cfg-h">Configuration</h2>
+    <div class="grid">
+      <label>Rate limit (requests per window)
+        <input id="rateLimit" type="number" min="1" step="1" value="10">
+      </label>
+      <label>Window (seconds)
+        <input id="windowSec" type="number" min="1" step="1" value="1">
+      </label>
+      <label>Outage duration (seconds)
+        <input id="outageSec" type="number" min="0" step="1" value="30">
+      </label>
+      <label>Desired delivery guarantee (%)
+        <input id="guarantee" type="number" min="0" max="100" step="1" value="95">
+      </label>
+      <label>Schedule
+        <select id="schedule">
+          <option value="fixed">Fixed</option>
+          <option value="linear">Linear</option>
+          <option value="exponential">Exponential with jitter</option>
+        </select>
+      </label>
+      <label>Base delay (seconds)
+        <input id="baseDelay" type="number" min="0" step="0.1" value="1">
+      </label>
+      <label>Max attempts
+        <input id="maxAttempts" type="number" min="1" step="1" value="8">
+      </label>
+      <label>Jitter (0-1, exponential only)
+        <input id="jitter" type="number" min="0" max="1" step="0.05" value="0.3">
+      </label>
+      <label>Seed (for jitter)
+        <input id="seed" type="number" min="0" step="1" value="42">
+      </label>
+    </div>
+    <div class="actions">
+      <button id="run" type="button">Simulate</button>
+      <button id="share" type="button" class="secondary">Copy share link</button>
+      <span id="shareMsg" class="msg" role="status"></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="verdict-h">
+    <h2 id="verdict-h">Verdict</h2>
+    <div id="verdict" class="verdict">Run a simulation to see results.</div>
+    <dl class="stats" id="stats"></dl>
+  </section>
+
+  <section class="panel" aria-labelledby="chart-h">
+    <h2 id="chart-h">Attempt timeline</h2>
+    <p class="hint">Each bar is one attempt. Height shows how many attempts fall in the same rate-limit window (burst). Red bars exceed the limit.</p>
+    <div id="chart" class="chart" role="img" aria-label="Per-attempt timeline chart"></div>
+    <div id="legend" class="legend"></div>
+  </section>
+</main>
+
+<footer class="foot">Offline tool. No data leaves your browser.</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
